@@ -42,7 +42,7 @@ function resetStatistics() {
 }
 
 async function getData() {
-    const response = await fetch('../js/data.json');
+    const response = await fetch('./js/data.json');
     const data = await response.json();
     
     let randomIndex = Math.floor(Math.random() * data[selectedDifficulty].length);
@@ -276,7 +276,7 @@ function finishTest() {
         headerWPM.innerHTML = `${statistics.wpm} WPM`;
         document.getElementById("finishTitle").innerText = "Baseline Established!";
         document.getElementById("finishDesc").innerText = "You've set the bar. Now the real challenge begins-time to beat it.";
-        document.getElementById("completedImage").src = "../images/icon-completed.svg";
+        document.getElementById("completedImage").src = "./images/icon-completed.svg";
         beatScoreBtn.innerHTML = `beat this score <span><i class="fa-solid fa-arrow-rotate-left text-lg ml-2"></i></span>`;
         document.getElementById("leftIcon").classList.add("block");
         document.getElementById("leftIcon").classList.remove("hidden");
@@ -289,7 +289,7 @@ function finishTest() {
         headerWPM.innerHTML = `${statistics.wpm} WPM`;
         document.getElementById("finishTitle").innerText = "High Score Smashed!";
         document.getElementById("finishDesc").innerText = "You're getting faster. That was incredible typing.";
-        document.getElementById("completedImage").src = "../images/icon-new-pb.svg";
+        document.getElementById("completedImage").src = "./images/icon-new-pb.svg";
         beatScoreBtn.innerHTML = `beat this score <span><i class="fa-solid fa-arrow-rotate-left text-lg ml-2"></i></span>`;
         document.getElementById("leftIcon").classList.add("hidden");
         document.getElementById("leftIcon").classList.remove("block");
@@ -300,7 +300,7 @@ function finishTest() {
     } else {
         document.getElementById("finishTitle").innerText = "Task Complete!";
         document.getElementById("finishDesc").innerText = "Solid run. Keep pushing to beat your high score.";
-        document.getElementById("completedImage").src = "../images/icon-completed.svg";
+        document.getElementById("completedImage").src = "./images/icon-completed.svg";
         beatScoreBtn.innerHTML = `go again <span><i class="fa-solid fa-arrow-rotate-left text-lg ml-2"></i></span>`;
         document.getElementById("leftIcon").classList.add("block");
         document.getElementById("leftIcon").classList.remove("hidden");
