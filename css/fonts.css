@@ -1,0 +1,14 @@
+@font-face {
+    font-family: sora_Regular;
+    src: url("../fonts/Sora/static/Sora-Regular.ttf");
+}
+
+@font-face {
+    font-family: sora_Bold;
+    src: url("../fonts/Sora/static/Sora-Bold.ttf");
+}
+
+@font-face {
+    font-family: sora_Semibold;
+    src: url("../fonts/Sora/static/Sora-SemiBold.ttf");
+}

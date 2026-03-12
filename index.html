@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+    
+        <meta charset="UTF-8">
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+        <title>Typing speed test</title>
+    
+        <link rel="shortcut icon" href="images/favicon-32x32.png" type="image/x-icon">
+    
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+        <link rel="stylesheet" href="css/style.css">
+    
+    </head>
+
+    <body class="bg-black text-white">
+    
+        <!-- Start Header -->
+        <header class="header py-4">
+        
+            <div class="container px-4 mx-auto">
+            
+                <nav class="navbar mb-3">
+                
+                    <div class="flex justify-between items-center md:items-start">
+                    
+                        <div class="flex items-center gap-2">
+                        
+                            <a href="#">
+                            
+                                <img src="images/logo-large.svg" class="hidden md:block" alt="logo-large" />
+                            
+                                <img src="images/logo-small.svg" class="block md:hidden" alt="logo-small" />
+                            
+                            </a>
+                        
+                        </div>
+                    
+                        <div class="inline-block">
+                        
+                            <p class="text-gray-500 text-[12px] md:text-[16px]">
+                            
+                                <img class="inline-block" src="images/icon-personal-best.svg" alt="icon-personal-best" />  
+                            
+                                <span class="hidden md:inline-block">Personal best:</span> <span class="inline-block md:hidden">Best:</span> <span class="text-white" id="headerWPM">92 <span>WPM</span></span>
+                            
+                            </p>
+                        
+                        </div>
+                    
+                    </div>
+                
+                </nav>
+            
+                <nav class="mt-8 border-b border-gray-500 pb-4" id="secondHeader">
+                
+                    <div class="block md:flex justify-between items-center">
+                    
+                        
+                        <ul class="flex mb-4 md:mb-0">
+                        
+                            <li class="border-r border-gray-400 mr-2 pr-2">
+                            
+                                <h4 class="uppercase text-center md:text-left text-gray-500">wpm: <span class="text-white font-bold ml-2" id="WPM">40</span></h4>
+                            
+                            </li>
+                        
+                            <li class="border-r border-gray-400 mr-2 pr-2">
+                            
+                                <h4 class="capitalize text-center md:text-left text-gray-500">accuracy: <span class="text-(--red) font-bold mr-3 ml-2" id="accuracy">100%</span></h4>
+                            
+                            </li>
+                        
+                            <li>
+                            
+                                <h4 class="capitalize text-center md:text-left text-gray-500">time: <span class="text-(--yellow) font-bold ml-2" id="timer">0:60s</span></h4>
+                            
+                            </li>
+                        
+                        </ul>
+                    
+                        
+                        <div class="hidden md:flex items-center gap-2.5">
+                        
+                            <h4 class="capitalize text-gray-500">difficulty:</h4>
+                        
+                            <button class="border border-gray-500 rounded-sm p-2 text-white text-[13px] capitalize cursor-pointer difficultBox hover:transition hover:duration-500 hover:text-(--blue) hover:border-(--blue)">easy</button>
+                        
+                            <button class="border border-gray-500 rounded-sm p-2 text-white text-[13px] capitalize cursor-pointer difficultBox hover:transition hover:duration-500 hover:text-(--blue) hover:border-(--blue)">medium</button>
+                        
+                            <button class="border border-blue-500 rounded-sm p-2 text-(--blue) text-[13px] capitalize cursor-pointer difficultBox hover:transition hover:duration-500 hover:text-(--blue) hover:border-(--blue)">hard</button>
+                        
+                        </div>
+                    
+                        
+                        <div class="hidden md:flex items-center gap-2.5">
+                        
+                            <h4 class="capitalize text-gray-500">mode:</h4>
+                        
+                            <button class="border border-blue-500 rounded-sm outline-none p-2 text-(--blue) text-[13px] cursor-pointer capitalize hover:transition hover:duration-500 hover:text-(--blue) hover:border-(--blue)" id="withTime">timed(60s)</button>
+                        
+                            <button class="border border-gray-500 rounded-sm p-2 text-white text-[13px] cursor-pointer capitalize hover:transition hover:duration-500 hover:text-(--blue) hover:border-(--blue)" id="noTime">passage</button>
+                        
+                        </div>
+
+                        
+                        <div class="flex md:hidden gap-2 mt-3">
+
+                            
+                            <div class="relative w-1/2">
+                                <button id="difficultyTrigger" class="w-full flex justify-between items-center 
+                                        px-3 py-2 bg-gray-900 border border-gray-600 rounded text-[13px]">
+                                    <span id="difficultyLabel">Hard</span>
+                                    <span class="text-[10px] text-gray-400">▼</span>
+                                </button>
+                            
+                                
+                                <ul id="difficultyList" class="hidden absolute w-full bg-gray-900 
+                                        border border-gray-600 rounded mt-1 z-50">
+                                    <li data-value="hard" class="px-3 py-2 text-[13px] cursor-pointer hover:bg-gray-700">Hard</li>
+                                    <li data-value="medium" class="px-3 py-2 text-[13px] cursor-pointer hover:bg-gray-700">Medium</li>
+                                    <li data-value="easy" class="px-3 py-2 text-[13px] cursor-pointer hover:bg-gray-700">Easy</li>
+                                </ul>
+                            </div>
+
+                            
+                            <div class="relative w-1/2">
+                                <button id="modeTrigger" class="w-full flex justify-between items-center 
+                                        px-3 py-2 bg-gray-900 border border-gray-600 rounded text-[13px]">
+                                    <span id="modeLabel">Timed(60s)</span>
+                                    <span class="text-[10px] text-gray-400">▼</span>
+                                </button>
+                            
+                                
+                                <ul id="modeList" class="hidden absolute w-full bg-gray-900 
+                                        border border-gray-600 rounded mt-1 z-50">
+                                    <li data-value="timed" class="px-3 py-2 text-[13px] cursor-pointer hover:bg-gray-700">Timed(60s)</li>
+                                    <li data-value="passage" class="px-3 py-2 text-[13px] cursor-pointer hover:bg-gray-700">passage</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    
+                    </div>
+                
+                </nav>
+            
+            </div>
+        
+        </header>
+        <!-- End Header -->
+    
+        <!-- Start Passage Data Section -->
+        <section class="passage bg-black">
+        
+            <div class="container px-4 mx-auto">
+            
+                <div class="" id="textContainer">
+                
+                    <div>
+                
+                        <h4 id="passageText" class="border-b border-gray-500 py-8 text-[18px] md:text-[22px]"></h4>
+                    
+                    </div>
+                
+                    <div class="mt-4 bg-transparent p-3">
+                    
+                        <input type="text" class="outline-none text-transparent caret-transparent" id="text" autofocus onpaste="return false;" autocomplete="off" />
+                    
+                    </div>
+                
+                    <div class="flex justify-center items-center mt-5">
+                    
+                        <button id="restartBtn" class="cursor-pointer flex bg-gray-900 text-[13px] capitalize rounded-xl px-3.5 py-2">restart test <img class="ml-2" src="images/icon-restart.svg" alt="restart" /></button>
+                    
+                    </div>
+                
+                </div>
+            
+                <div class="hidden relative justify-center items-center h-[80vh] z-10" id="finishBox">
+                
+                    <div class="absolute left-1/12" id="leftIcon">
+                    
+                        <img src="images/pattern-star-2.svg" class="w-5 md:w-8" alt="pattern-star-2" />
+                    
+                    </div>
+                
+                    <div class="flex justify-center">
+                    
+                        <div class="text-center">
+                        
+                            <div class="flex justify-center items-center">
+                            
+                                <img src="images/icon-completed.svg" class="w-10 md:w-16" id="completedImage" alt="icon-completed" />
+                            
+                            </div>
+                        
+                            <h4 class="capitalize text-white text-[22px] md:text-[40px] font-bold my-4" id="finishTitle">baseline established!</h4>
+                        
+                            <p class="text-gray-500 mb-6 text-[12px] md:text-[18px]" id="finishDesc">You've set the bar. Now the real challenge begins-time to beat it.</p>
+                        
+                            <div class="block md:flex justify-center items-center gap-5 flex-wrap">
+                            
+                                <div class="border-(--gray) mb-2 md:mb-0 border rounded-lg py-2.5 px-4 pl-0 md:pr-20">
+                                
+                                    <h4 class="uppercase text-(--boldGray)">wpm: <span class="block text-[23px] text-white font-black" id="finishWPM"> 85 </span> </h4>
+                                
+                                </div>
+                            
+                                <div class="border-(--gray) mb-2 md:mb-0 border rounded-lg py-2.5 px-4 pr-8">
+                                
+                                    <h4 class="capitalize text-(--boldGray)">accuracy: <span class="block text-[23px] text-(--red) font-black" id="finishAccuracy"> 100% </span> </h4>
+                                
+                                </div>
+                            
+                                <div class="border-(--gray) border rounded-lg py-2.5 px-4 pl-0 md:pr-20">
+                                
+                                    <h4 class="capitalize text-(--boldGray)">characters: 
+                                        <span class="block">
+                                            <span class="text-[23px] text-(--green) font-black" id="correctChars"> 120 </span> / <span class="text-[23px] text-(--red) font-black" id="wrongChars"> 5 </span>
+                                        </span> 
+                                    </h4>
+                                
+                                </div>
+                            
+                            </div>
+                        
+                            <div class="flex justify-center items-center mt-8 mb-4">
+                            
+                                <button id="beatScoreBtn" class="cursor-pointer flex bg-(--white) text-(--black) text-[12px] md:text-[16px] capitalize rounded-xl px-2 md:px-3.5 py-1 md:py-2">beat this score <span><i class="fa-solid fa-arrow-rotate-left text-lg ml-2"></i></span></button>
+                            
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                
+                    <div class="absolute -bottom-10 right-1/12" id="rightIcon">
+                    
+                        <img src="images/pattern-star-1.svg" class="w-7 md:w-9" alt="pattern-star-1" />
+                    
+                    </div>
+                
+                    <div class="hidden absolute -bottom-28 z-0" id="bottomIcon">
+                    
+                        <img src="images/pattern-confetti.svg" class="min-w-full md:w-full" alt="pattern-star-2" />
+                    
+                    </div>
+                
+                </div>
+            
+            </div>
+        
+        </section>
+        <!-- End Passage Data Section -->
+    
+        <script src="js/main.js"></script>
+    
+    </body>
+
+</html>
