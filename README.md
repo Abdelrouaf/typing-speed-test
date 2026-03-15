@@ -2,8 +2,6 @@
 
 A real-time typing speed test application that measures your Words Per Minute (WPM) and accuracy. Built with Vanilla JavaScript and styled with Tailwind CSS.
 
-![Typing Speed Test](/ProjectsImages/SpeedTest2.jpg)
-
 ## ✨ Features
 - Live WPM counter that updates as you type
 - Accuracy tracking in real time
